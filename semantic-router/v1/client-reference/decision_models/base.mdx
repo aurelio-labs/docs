@@ -8,6 +8,33 @@ the decision-model contract: answer typed questions about a state, with probabil
 a decision model is to DecisionRouter what an encoder is to IndexedRouter. the router
 turns its routes into one choice question; the model answers it.
 
+## ChoiceAnswer Objects
+
+```python
+class ChoiceAnswer(TypedDict)
+```
+
+the answer to a `choice` question: the option picked, and every option&#x27;s probability.
+
+## NoulAnswer Objects
+
+```python
+class NoulAnswer(TypedDict)
+```
+
+the answer to a `noul` (yes/no) question: `noul` is the probability of yes.
+
+## ScoreAnswer Objects
+
+```python
+class ScoreAnswer(TypedDict)
+```
+
+the answer to a `score` question: the expected level (0-based) and each level&#x27;s probability.
+
+`legend` names each level: keyed by its position as a string, or a list in level
+order from servers that send one (Nace Drex).
+
 #### choice
 
 ```python

@@ -33,9 +33,11 @@ the choice question for the current route set; descriptions beat utterance sampl
 #### aask
 
 ```python
-async def aask(state: object, questions: dict[str,
-                                              Question]) -> dict[str, Answer]
+async def aask(state: object,
+               questions: dict[str, Question]) -> dict[str, TypedAnswer]
 ```
 
 answer several typed questions about one state in a single model pass.
+
+each answer is the plain dict the model returned, typed by its question kind.
 
