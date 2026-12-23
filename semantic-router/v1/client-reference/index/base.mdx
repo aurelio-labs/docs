@@ -3,6 +3,17 @@ sidebarTitle: base
 title: semantic_router.index.base
 ---
 
+#### distance\_to\_score
+
+```python
+def distance_to_score(distance: float) -> float
+```
+
+turn a distance (0 is an exact match) into a score where higher is better.
+
+1 at distance 0, falling towards 0. It stays above 0, the score a route gets when
+none of its utterances is a hit, so a far hit still ranks above no hit.
+
 ## BaseIndex Objects
 
 ```python
