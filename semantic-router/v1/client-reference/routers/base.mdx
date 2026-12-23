@@ -42,6 +42,17 @@ top-1 accuracy on queries that have a route, before any threshold
 
 calibration error of the stated confidences
 
+## JudgedScores Objects
+
+```python
+class JudgedScores(dict[str, float])
+```
+
+scores that already say which routes cleared their bar. a Chain gives these: the
+bar is the one of the router that answered, which the Chain can&#x27;t know by name.
+
+`cleared` has no entry for a route that router had no bar for.
+
 ## QueryResult Objects
 
 ```python

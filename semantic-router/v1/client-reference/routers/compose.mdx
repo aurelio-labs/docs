@@ -13,6 +13,9 @@ class Chain(BaseRouter)
 
 try routers in order; the first whose best confidence clears its bar answers.
 
+The bars of the router that answered decide which routes are returned. The chain&#x27;s own
+`confidence_threshold` is for routes that router has no threshold for.
+
 Matched utterances, when asked for, are those of the router that answered.
 
 ## Merge Objects
@@ -22,6 +25,10 @@ class Merge(BaseRouter)
 ```
 
 ask every router at once and take a weighted mean of their confidences per route.
+
+A route&#x27;s bar is its own threshold, the highest if several routers set one, else the
+merge&#x27;s `confidence_threshold`. The routers&#x27; own thresholds aren&#x27;t used: they&#x27;re for
+one router&#x27;s confidence, not the mean.
 
 Matched utterances, when asked for, are every router&#x27;s that has them, in router
 order. Each keeps its own router&#x27;s raw score.
