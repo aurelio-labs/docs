@@ -114,7 +114,7 @@ Checks if the index is ready to be used asynchronously.
 ```python
 def query(
     vector: np.ndarray,
-    top_k: int = 5,
+    top_k: int | None = 5,
     route_filter: Optional[List[str]] = None,
     sparse_vector: dict[int, float] | SparseEmbedding | None = None,
     return_utterances: bool = False
@@ -126,7 +126,7 @@ Search the index for the query and return top_k results.
 **Arguments**:
 
 - `vector` (`np.ndarray`): The vector to search for.
-- `top_k` (`int`): The number of results to return.
+- `top_k` (`int | None`): The number of results to return, or None for every result.
 - `route_filter` (`Optional[List[str]]`): The routes to filter the search by.
 - `sparse_vector` (`dict[int, float] | SparseEmbedding | None`): The sparse vector to search for.
 - `return_utterances` (`bool`): If True, also return the matched utterance texts.
@@ -141,7 +141,7 @@ when `np.ndarray`1return_utterances=True`np.ndarray`1.
 ```python
 async def aquery(
     vector: np.ndarray,
-    top_k: int = 5,
+    top_k: int | None = 5,
     route_filter: Optional[List[str]] = None,
     sparse_vector: dict[int, float] | SparseEmbedding | None = None,
     return_utterances: bool = False
@@ -155,7 +155,7 @@ just points to the sync query method, the computation is local and CPU-bound.
 **Arguments**:
 
 - `vector` (`np.ndarray`): The vector to search for.
-- `top_k` (`int`): The number of results to return.
+- `top_k` (`int | None`): The number of results to return, or None for every result.
 - `route_filter` (`Optional[List[str]]`): The routes to filter the search by.
 - `sparse_vector` (`dict[int, float] | SparseEmbedding | None`): The sparse vector to search for.
 - `return_utterances` (`bool`): If True, also return the matched utterance texts.

@@ -14,7 +14,9 @@ class Chain(BaseRouter)
 try routers in order; the first whose best confidence clears its bar answers.
 
 The bars of the router that answered decide which routes are returned. The chain&#x27;s own
-`confidence_threshold` is for routes that router has no threshold for.
+`confidence_threshold` is for routes that router has no threshold for. Once the chain
+is fitted, a confidence has to clear it before and after the chain&#x27;s calibration to
+stop there, and after it to be returned.
 
 Matched utterances, when asked for, are those of the router that answered.
 

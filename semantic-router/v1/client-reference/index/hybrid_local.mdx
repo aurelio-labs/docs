@@ -37,7 +37,7 @@ that is already stored has its embeddings and metadata replaced.
 ```python
 def query(
     vector: np.ndarray,
-    top_k: int = 5,
+    top_k: int | None = 5,
     route_filter: Optional[List[str]] = None,
     sparse_vector: dict[int, float] | SparseEmbedding | None = None,
     return_utterances: bool = False
@@ -49,7 +49,7 @@ Search the index for the query and return top_k results.
 **Arguments**:
 
 - `vector` (`np.ndarray`): The query vector to search for.
-- `top_k` (`int, optional`): The number of top results to return, defaults to 5.
+- `top_k` (`int | None, optional`): The number of top results to return, or None for every result.
 - `route_filter` (`Optional[List[str]], optional`): A list of route names to filter the search results, defaults to None.
 - `sparse_vector` (`dict[int, float]`): The sparse vector to search for, must be provided.
 - `return_utterances` (`bool`): If True, also return the matched utterance texts.
@@ -59,7 +59,7 @@ Search the index for the query and return top_k results.
 ```python
 async def aquery(
     vector: np.ndarray,
-    top_k: int = 5,
+    top_k: int | None = 5,
     route_filter: Optional[List[str]] = None,
     sparse_vector: dict[int, float] | SparseEmbedding | None = None,
     return_utterances: bool = False
@@ -74,7 +74,7 @@ and so no benefit can be gained from making this async.
 **Arguments**:
 
 - `vector` (`np.ndarray`): The query vector to search for.
-- `top_k` (`int, optional`): The number of top results to return, defaults to 5.
+- `top_k` (`int | None, optional`): The number of top results to return, or None for every result.
 - `route_filter` (`Optional[List[str]], optional`): A list of route names to filter the search results, defaults to None.
 - `sparse_vector` (`dict[int, float]`): The sparse vector to search for, must be provided.
 - `return_utterances` (`vector`0): If True, also return the matched utterance texts.
