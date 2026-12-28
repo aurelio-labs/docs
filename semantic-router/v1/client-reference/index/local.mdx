@@ -47,6 +47,19 @@ Upsert records into the index. Note that this just points to the sync add
 method as async makes no difference for the local computations of the
 LocalIndex.
 
+#### update\_metadata
+
+```python
+def update_metadata(route_name: str, metadata: Dict[str, Any]) -> None
+```
+
+Replaces the metadata on every stored record of a route.
+
+**Arguments**:
+
+- `route_name` (`str`): Name of the route to update.
+- `metadata` (`Dict[str, Any]`): The new metadata.
+
 #### get\_utterances
 
 ```python

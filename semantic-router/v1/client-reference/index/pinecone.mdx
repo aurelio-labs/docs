@@ -145,6 +145,35 @@ Upsert vectors into Pinecone in batches, one per (route, utterance) pair.
 - `sparse_embeddings` (`Optional[List[SparseEmbedding]]`): List of sparse embeddings to upsert.
 - `List[List[float]]`0 (`List[List[float]]`1): Number of vectors to upsert in a single batch.
 
+#### update\_metadata
+
+```python
+def update_metadata(route_name: str, metadata: Dict[str, Any]) -> None
+```
+
+Replaces the metadata on every record of a route. Pinecone&#x27;s own update can
+
+set metadata keys but not remove them, so the stored vectors are read and
+written back with the new metadata.
+
+**Arguments**:
+
+- `route_name` (`str`): Name of the route to update.
+- `metadata` (`Dict[str, Any]`): The new metadata.
+
+#### aupdate\_metadata
+
+```python
+async def aupdate_metadata(route_name: str, metadata: Dict[str, Any]) -> None
+```
+
+Async :meth:`update_metadata`.
+
+**Arguments**:
+
+- `route_name` (`str`): Name of the route to update.
+- `metadata` (`Dict[str, Any]`): The new metadata.
+
 #### delete
 
 ```python

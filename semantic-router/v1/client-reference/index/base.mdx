@@ -77,6 +77,40 @@ This method should be implemented by subclasses.
 - `metadata_list` (`Optional[List[Dict[str, Any]]]`): List of metadata dicts, one per embedding.
 - `sparse_embeddings` (`Optional[List[SparseEmbedding]]`): List of sparse embeddings, one per embedding.
 
+#### update\_metadata
+
+```python
+def update_metadata(route_name: str, metadata: Dict[str, Any]) -> None
+```
+
+Replaces the metadata on every stored record of a route, and leaves the
+
+vectors as they are. A route the index doesn&#x27;t hold is left alone.
+
+Optional: without it, a route that is already stored keeps its old settings
+when it&#x27;s added again, and the router logs a warning.
+
+**Arguments**:
+
+- `route_name` (`str`): Name of the route to update.
+- `metadata` (`Dict[str, Any]`): The new metadata, in the same form as one ``metadata_list``
+entry of ``add``.
+
+#### aupdate\_metadata
+
+```python
+async def aupdate_metadata(route_name: str, metadata: Dict[str, Any]) -> None
+```
+
+Async :meth:`update_metadata`. By default it runs the sync method in a
+
+thread.
+
+**Arguments**:
+
+- `route_name` (`str`): Name of the route to update.
+- `metadata` (`Dict[str, Any]`): The new metadata.
+
 #### get\_utterances
 
 ```python
